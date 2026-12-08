@@ -80,11 +80,6 @@ Please don't apply just to say hello. I'd genuinely love to, but this slot is fo
     <textarea id="p-why" name="Why me" rows="4" required maxlength="400"></textarea>
   </div>
 
-  <div class="row">
-    <label for="p-outcome">What would a great outcome look like after 30 minutes?</label>
-    <textarea id="p-outcome" name="Great outcome" rows="3" required maxlength="300"></textarea>
-  </div>
-
   <fieldset class="row">
     <legend>Recording <span class="opt">(optional)</span></legend>
     <div class="check">
