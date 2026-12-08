@@ -13,20 +13,20 @@ description: "Once a week, I give 30 minutes of my time, for free, to someone fa
 Once a week, I dedicate some of my time, for free, to someone facing a real challenge.
 {: .lede}
 
-It can be about business, food, YouTube, your career, or a dish you just can't get right. A company, an organization, a group or just you: it doesn't matter. What matters is a precise problem, and a sincere reason to think I can help.
+Business, creative work, YouTube, career, or a dish you just can't get right. What matters is a precise problem, and a sincere reason to think I can help.
 
 ## What I can bring
 
-I've been an entrepreneur for 25 years and I've been making videos for 13. I'm a former engineer and a self-taught cook. I built a cooking channel on YouTube from scratch, then a company that designs and sells its own products online. Along the way I've met a lot of chefs, travelled a lot, and learned a fair amount about creativity, storytelling, communities, and what makes people trust you.
+I've been an entrepreneur for 25 years and I've made videos for 13. A former engineer and self-taught cook, I built a YouTube cooking channel from scratch, wrote a bestselling cookbook, and started a company that designs and sells its own products. Along the way I learned a fair amount about creativity, storytelling, communities, and trust.
 
 ## How it works
 
-1. Pitch your challenge with the form below.
-2. I read every pitch myself and pick one each week.
-3. If it's yours, we find 30 minutes that suit us both, by video call.
-4. A few weeks later, I'll ask you what you did with it.
+1. Pitch your challenge below.
+2. I read every pitch and pick one a week.
+3. If it's yours, we book a 30-minute video call.
+4. A few weeks later, I ask what you did with it.
 
-Please don't apply just to say hello. I'd genuinely love to, but this slot is for problems.
+Please don't apply just to say hello. I'd genuinely love to, but this slot is for solving real challenges only.
 
 <p class="lede is-sent" id="sent" hidden role="status" tabindex="-1">Thank you. I read every pitch myself. If yours is picked, I’ll write to you to find a time.</p>
 
