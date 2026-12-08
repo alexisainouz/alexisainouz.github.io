@@ -26,7 +26,7 @@ I've been an entrepreneur for 25 years and I've been making videos for 13. I'm a
 3. If it's yours, we find 30 minutes that suit us both, by video call.
 4. A few weeks later, I'll ask you what you did with it.
 
-Please don't apply just to say hello. I'd genuinely love to, but this slot is for problems.
+Please don't apply just to say hello. I'd genuinely love to, but this slot is for solving real challenges only.
 
 <p class="lede is-sent" id="sent" hidden role="status" tabindex="-1">Thank you. I read every pitch myself. If yours is picked, I’ll write to you to find a time.</p>
 
