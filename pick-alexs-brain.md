@@ -13,7 +13,7 @@ It can be a business, a restaurant, a food product, a YouTube channel, a book, a
 
 ## What I can bring
 
-I've been an entrepreneur for 25 years and I've been making videos for 13. I'm a former engineer and a self-taught cook. I built a cooking channel on YouTube from scratch, then a company that designs and sells its own products online. Along the way I've met a lot of chefs, travelled a lot, and learned a fair amount about storytelling, communities, and what makes people trust you.
+I've been an entrepreneur for 25 years and I've been making videos for 13. I'm a former engineer and a self-taught cook. I built a cooking channel on YouTube from scratch, then a company that designs and sells its own products online. Along the way I've met a lot of chefs, travelled a lot, and learned a fair amount about creativity, storytelling, communities, and what makes people trust you.
 
 ## How it works
 
