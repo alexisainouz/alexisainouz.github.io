@@ -5,6 +5,8 @@ bare: true
 description: "Once a week, I give 30 minutes of my time, for free, to someone facing a real challenge."
 ---
 
+<figure class="call"><img src="/assets/pick-alexs-brain.webp" width="1200" height="757" alt="Alex on a video call, smiling, headphones on."></figure>
+
 # Pick Alex's Brain
 
 Once a week, I dedicate some of my time, for free, to someone facing a real challenge.

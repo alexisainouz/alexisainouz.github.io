@@ -199,6 +199,9 @@ footer.site { margin-top:clamp(4rem,10vw,7rem); padding-block:2rem 3rem;
   font-variant-numeric:tabular-nums}
 .form .count.is-near{color:var(--soft)}
 .form .count.is-full{color:var(--accent)}
+/* Image d'ouverture : une capture de visio, posée telle une fenêtre. */
+.call{margin:0 0 2.5rem}
+.call img{width:100%;border-radius:10px}
 .lede.is-sent{margin-top:3rem;color:var(--paper)}
 .lede.is-sent:focus{outline:none}
 
