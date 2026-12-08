@@ -17,7 +17,7 @@ Business, creative, YouTube, career, or a dish you just can't get right. What ma
 
 ## What I can bring
 
-I've been an entrepreneur for 25 years and I've made videos for 13. A former engineer and self-taught cook, I built a YouTube cooking channel from scratch, then a company that designs and sells its own products. Along the way I learned a fair amount about creativity, storytelling, communities, and trust.
+I've been an entrepreneur for 25 years and I've made videos for 13. A former engineer and self-taught cook, I built a YouTube cooking channel from scratch, wrote a bestselling cookbook, and started a company that designs and sells its own products. Along the way I learned a fair amount about creativity, storytelling, communities, and trust.
 
 ## How it works
 
