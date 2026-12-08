@@ -13,7 +13,7 @@ description: "Once a week, I give 30 minutes of my time, for free, to someone fa
 Once a week, I dedicate some of my time, for free, to someone facing a real challenge.
 {: .lede}
 
-Business, creative, YouTube, career, or a dish you just can't get right. What matters is a precise problem, and a sincere reason to think I can help.
+Business, creative work, YouTube, career, or a dish you just can't get right. What matters is a precise problem, and a sincere reason to think I can help.
 
 ## What I can bring
 
