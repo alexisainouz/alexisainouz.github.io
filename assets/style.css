@@ -199,8 +199,17 @@ footer.site { margin-top:clamp(4rem,10vw,7rem); padding-block:2rem 3rem;
   font-variant-numeric:tabular-nums}
 .form .count.is-near{color:var(--soft)}
 .form .count.is-full{color:var(--accent)}
+/* Image d'ouverture : une capture de visio, posée telle une fenêtre. */
+.call{margin:0 0 2.5rem}
+.call img{width:100%;border-radius:10px}
 .lede.is-sent{margin-top:3rem;color:var(--paper)}
 .lede.is-sent:focus{outline:none}
+/* Lien de retour, affiché après l'envoi d'un formulaire (contact, pitch). */
+.back{margin:2rem 0 0}
+.back a{font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:var(--soft);
+  text-decoration:none;padding-bottom:4px;border-bottom:1px solid var(--hair);
+  transition:color .15s,border-color .15s}
+.back a:hover{color:var(--paper);border-bottom-color:var(--accent)}
 
 /* Les deux boutons du coin, créés par JavaScript (donc absents sans JS).
    Pendant la frappe on montre le son ; au repos, le rejeu. */
@@ -227,7 +236,10 @@ footer.site { margin-top:clamp(4rem,10vw,7rem); padding-block:2rem 3rem;
    connaît, et il ne demande rien à l'écran.                        */
 body.is-bare { min-height:100dvh; display:grid; align-content:center; }
 body.is-bare main { max-width:34rem; padding-block:clamp(3rem,9vh,6rem); }
-body.is-bare main > h1 { margin-bottom:1rem; }
+body.is-bare main > h1 { margin-bottom:.5rem; }
+/* L'accroche colle au titre : elle le prolonge. (Pas la confirmation du pitch,
+   qui vient après tout le texte et garde sa propre marge.) */
+body.is-bare main > h1 ~ .lede:not(.is-sent) { margin-top:0; }
 body.is-bare .form { margin-top:2rem; }
 
 /* Curseur fixe pendant la frappe : c'est l'arrêt qui doit se voir. */

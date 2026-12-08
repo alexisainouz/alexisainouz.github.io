@@ -1,19 +1,23 @@
 ---
 title: Pick Alex’s Brain
 permalink: /pick-alexs-brain/
+bare: true
+image: /assets/pick-alexs-brain-share.jpg
 description: "Once a week, I give 30 minutes of my time, for free, to someone facing a real challenge."
 ---
 
+<figure class="call"><img src="/assets/pick-alexs-brain.webp" width="1200" height="757" alt="Alex on a video call, smiling, headphones on."></figure>
+
 # Pick Alex's Brain
 
-Once a week, I give 30 minutes of my time, for free, to someone facing a real challenge.
+Once a week, I dedicate some of my time, for free, to someone facing a real challenge.
 {: .lede}
 
-It can be a business, a restaurant, a food product, a YouTube channel, a book, a career turn, or a dish you just can't get right. A big company, a small shop or just you: it doesn't matter. What matters is a precise problem, and a sincere reason to think I can help.
+It can be about business, food, YouTube, your career, or a dish you just can't get right. A company, an organization, a group or just you: it doesn't matter. What matters is a precise problem, and a sincere reason to think I can help.
 
 ## What I can bring
 
-I've been an entrepreneur for 25 years and I've been making videos for 13. I'm a former engineer and a self-taught cook. I built a cooking channel on YouTube from scratch, then a company that designs and sells its own products online. Along the way I've met a lot of chefs, travelled a lot, and learned a fair amount about storytelling, communities, and what makes people trust you.
+I've been an entrepreneur for 25 years and I've been making videos for 13. I'm a former engineer and a self-taught cook. I built a cooking channel on YouTube from scratch, then a company that designs and sells its own products online. Along the way I've met a lot of chefs, travelled a lot, and learned a fair amount about creativity, storytelling, communities, and what makes people trust you.
 
 ## How it works
 
@@ -25,6 +29,8 @@ I've been an entrepreneur for 25 years and I've been making videos for 13. I'm a
 Please don't apply just to say hello. I'd genuinely love to, but this slot is for problems.
 
 <p class="lede is-sent" id="sent" hidden role="status" tabindex="-1">Thank you. I read every pitch myself. If yours is picked, I’ll write to you to find a time.</p>
+
+<p class="back" hidden><a href="{{ '/' | relative_url }}">← Back home</a></p>
 
 {% if site.form.access_key != "" %}
 <form id="pitch-form" class="form is-long" action="{{ site.form.endpoint }}" method="POST">
@@ -157,6 +163,7 @@ Please don't apply just to say hello. I'd genuinely love to, but this slot is fo
       const sent = document.getElementById('sent');
       f.remove();
       sent.hidden = false;
+      document.querySelector('.back').hidden = false;
       sent.scrollIntoView({ behavior: 'smooth', block: 'center' });
       sent.focus({ preventScroll: true });
     } catch (err) {
