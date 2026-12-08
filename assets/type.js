@@ -114,6 +114,7 @@
     li:   real.querySelector('a[href*="linkedin"]')?.href     || '#',
     malt: real.querySelector('a[href*="malt"]')?.href         || '#',
     lab: '/lab/', contact: '/contact/', pizza: '/lab/pizza-dough/',
+    brain: '/pick-alexs-brain/',
   };
 
   // t = texte · a = lien · c = mot pensé puis corrigé · typo = faute rattrapée
@@ -131,7 +132,8 @@
     { t: ' for more than twenty years. I also ' }, { a: [L.malt, 'freelance'] },
     { t: ' as a creative director, and as a ' }, { a: [L.contact, 'speaker'] }, { t: '.' },
     { p: 1 },
-    { smile: 1 }, { a: [L.contact, 'Say hello'] }, { t: ' ;)' }, { ps: 1 },
+    { smile: 1 }, { a: [L.contact, 'Say hello'] }, { t: ', or ' },
+    { a: [L.brain, 'pick my brain'] }, { t: ' ;)' }, { ps: 1 },
     { t: 'PS — yes, ' }, { a: [L.pizza, 'the pizza calculator'] },
     { t: ' still exists.' },
   ];

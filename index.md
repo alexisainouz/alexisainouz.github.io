@@ -42,7 +42,8 @@ permalink: /
         as a creative director, and as a
         <a href="{{ '/contact/' | relative_url }}">speaker</a>.</p>
 
-        <p><a href="{{ '/contact/' | relative_url }}">Say hello</a> ;)</p>
+        <p><a href="{{ '/contact/' | relative_url }}">Say hello</a>, or
+        <a href="{{ '/pick-alexs-brain/' | relative_url }}">pick my brain</a> ;)</p>
 
         <p class="say-end">PS — yes,
         <a href="{{ '/lab/pizza-dough/' | relative_url }}">the pizza calculator</a>
