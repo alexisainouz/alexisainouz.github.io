@@ -2,6 +2,7 @@
 title: Pick Alex’s Brain
 permalink: /pick-alexs-brain/
 bare: true
+image: /assets/pick-alexs-brain-share.jpg
 description: "Once a week, I give 30 minutes of my time, for free, to someone facing a real challenge."
 ---
 
@@ -28,6 +29,8 @@ I've been an entrepreneur for 25 years and I've been making videos for 13. I'm a
 Please don't apply just to say hello. I'd genuinely love to, but this slot is for problems.
 
 <p class="lede is-sent" id="sent" hidden role="status" tabindex="-1">Thank you. I read every pitch myself. If yours is picked, I’ll write to you to find a time.</p>
+
+<p class="back" hidden><a href="{{ '/' | relative_url }}">← Back home</a></p>
 
 {% if site.form.access_key != "" %}
 <form id="pitch-form" class="form is-long" action="{{ site.form.endpoint }}" method="POST">
@@ -160,6 +163,7 @@ Please don't apply just to say hello. I'd genuinely love to, but this slot is fo
       const sent = document.getElementById('sent');
       f.remove();
       sent.hidden = false;
+      document.querySelector('.back').hidden = false;
       sent.scrollIntoView({ behavior: 'smooth', block: 'center' });
       sent.focus({ preventScroll: true });
     } catch (err) {

@@ -204,6 +204,12 @@ footer.site { margin-top:clamp(4rem,10vw,7rem); padding-block:2rem 3rem;
 .call img{width:100%;border-radius:10px}
 .lede.is-sent{margin-top:3rem;color:var(--paper)}
 .lede.is-sent:focus{outline:none}
+/* Lien de retour, affiché après l'envoi d'un formulaire (contact, pitch). */
+.back{margin:2rem 0 0}
+.back a{font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:var(--soft);
+  text-decoration:none;padding-bottom:4px;border-bottom:1px solid var(--hair);
+  transition:color .15s,border-color .15s}
+.back a:hover{color:var(--paper);border-bottom-color:var(--accent)}
 
 /* Les deux boutons du coin, créés par JavaScript (donc absents sans JS).
    Pendant la frappe on montre le son ; au repos, le rejeu. */

@@ -12,6 +12,8 @@ write below and it reaches me directly.</p>
 
 <p class="lede" id="sent" hidden role="status">Your message is on its way.</p>
 
+<p class="back" hidden><a href="{{ '/' | relative_url }}">← Back home</a></p>
+
 {% if site.form.access_key != "" %}
 <form id="contact-form" class="form" action="{{ site.form.endpoint }}" method="POST">
   <input type="hidden" name="access_key" value="{{ site.form.access_key }}">
@@ -72,6 +74,7 @@ write below and it reaches me directly.</p>
       document.querySelector('main > h1').textContent = 'Thank you.';
       document.getElementById('ask').hidden = true;
       document.getElementById('sent').hidden = false;
+      document.querySelector('.back').hidden = false;
       f.remove();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch (err) {
