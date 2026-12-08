@@ -80,18 +80,6 @@ Please don't apply just to say hello. I'd genuinely love to, but this slot is fo
     <textarea id="p-why" name="Why me" rows="4" required maxlength="400"></textarea>
   </div>
 
-  <fieldset class="row">
-    <legend>Recording <span class="opt">(optional)</span></legend>
-    <div class="check">
-      <input id="p-rec" type="checkbox" name="Recording for Alex's own use" value="Yes">
-      <label for="p-rec">I’m OK with the call being recorded for Alex’s own use (notes, learning).</label>
-    </div>
-    <div class="check">
-      <input id="p-share" type="checkbox" name="Public excerpts, with approval first" value="Yes">
-      <label for="p-share">I’m OK with short excerpts being shared publicly, with my approval first.</label>
-    </div>
-  </fieldset>
-
   {% if site.form.turnstile_key != "" %}
   <div class="cf-turnstile" data-sitekey="{{ site.form.turnstile_key }}" data-theme="light"></div>
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
@@ -141,11 +129,6 @@ Please don't apply just to say hello. I'd genuinely love to, but this slot is fo
     // Le nom dans le sujet du mail : on reconnaît chaque pitch dans la boîte.
     const name = (data.get('name') || '').trim();
     if (name) data.set('subject', "Pick Alex's Brain — " + name);
-    // Une case non cochée n'est pas envoyée : on écrit « No » pour que le mail
-    // dise clairement ce qui a été refusé.
-    f.querySelectorAll('.check input').forEach(box => {
-      if (!box.checked) data.set(box.name, 'No');
-    });
 
     try {
       const r = await fetch(f.action, { method: 'POST', body: data,

@@ -185,15 +185,9 @@ footer.site { margin-top:clamp(4rem,10vw,7rem); padding-block:2rem 3rem;
    tout le reste vient du formulaire de base, au-dessus.               */
 .form.is-long{margin-top:3rem}
 .form.is-long .row{margin-bottom:1.75rem}
-.form.is-long :is(label,legend){font-size:1rem;letter-spacing:0;text-transform:none;
+.form.is-long label{font-size:1rem;letter-spacing:0;text-transform:none;
   color:var(--paper);line-height:1.4}
 .form.is-long .opt{color:var(--faint)}
-.form.is-long fieldset{border:0;padding:0;margin-inline:0;min-width:0}
-.form.is-long legend{padding:0;margin-bottom:.75rem}
-.form.is-long .check{display:flex;gap:.75rem;align-items:flex-start;margin-bottom:.75rem}
-.form.is-long .check input{flex:none;width:1.125rem;height:1.125rem;margin:.15rem 0 0;
-  accent-color:var(--accent);cursor:pointer}
-.form.is-long .check label{margin:0;color:var(--soft);font-size:.9375rem;cursor:pointer}
 /* Compteur de caractères, créé par le script de la page. */
 .form .count{margin:.35rem 0 0;text-align:right;font-size:.75rem;color:var(--faint);
   font-variant-numeric:tabular-nums}
