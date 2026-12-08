@@ -1,15 +1,16 @@
 ---
 title: Pick Alex’s Brain
 permalink: /pick-alexs-brain/
+bare: true
 description: "Once a week, I give 30 minutes of my time, for free, to someone facing a real challenge."
 ---
 
 # Pick Alex's Brain
 
-Once a week, I give 30 minutes of my time, for free, to someone facing a real challenge.
+Once a week, I dedicate some of my time, for free, to someone facing a real challenge.
 {: .lede}
 
-It can be a business, a restaurant, a food product, a YouTube channel, a book, a career turn, or a dish you just can't get right. A big company, a small shop or just you: it doesn't matter. What matters is a precise problem, and a sincere reason to think I can help.
+It can be about business, food, YouTube, your career, or a dish you just can't get right. A company, an organization, a group or just you: it doesn't matter. What matters is a precise problem, and a sincere reason to think I can help.
 
 ## What I can bring
 
