@@ -305,3 +305,45 @@ body.is-retro main {
   border:1px solid color-mix(in srgb,var(--neon) 35%,transparent); border-radius:12px;
   box-shadow:0 0 24px color-mix(in srgb,var(--neon) 18%,transparent);
 }
+
+/* ---------- fond rétro : le reste du thème (titre, champs, bouton) ----------
+   Sur une page « retro », l'accent orange du site devient le rose néon :
+   focus des champs, compteurs, survol des liens. Le titre passe en
+   lettres de néon, façon affiche de 1993.                              */
+@font-face{font-family:'Anton';src:url('/assets/fonts/anton.woff2') format('woff2');
+  font-weight:400;font-style:normal;font-display:swap;}
+body.is-retro { --accent:var(--neon); }
+
+/* Titre : capitales étroites, penchées, dégradé coucher de soleil, halo néon. */
+body.is-retro main > h1 {
+  font-family:'Anton',Impact,'Arial Narrow',sans-serif; font-weight:400;
+  font-size:clamp(2.75rem,8vw,5.5rem); line-height:.95; letter-spacing:.02em;
+  text-transform:uppercase; max-width:none;
+  transform:skewX(-8deg); transform-origin:left bottom;
+  background:linear-gradient(to bottom,#fff6c2 0%,#ffd36e 30%,#ff6ad5 62%,#b23cff 100%);
+  -webkit-background-clip:text; background-clip:text;
+  -webkit-text-fill-color:transparent; color:transparent;
+  filter:drop-shadow(0 0 10px color-mix(in srgb,var(--neon) 70%,transparent))
+         drop-shadow(0 0 2px #ff9cec);
+  margin-bottom:.9rem;
+}
+body.is-retro .lede:not(.is-sent) { color:#ffc3f2; }
+body.is-retro main h2 { color:color-mix(in srgb,var(--neon) 80%,#fff); }
+
+/* Champs : liseré néon discret au repos, franc et lumineux au focus. */
+body.is-retro .form :is(input[type=text],input[type=email],textarea) {
+  background:rgba(255,43,214,.05);
+  border-color:color-mix(in srgb,var(--neon) 35%,transparent); border-radius:6px; }
+body.is-retro .form :is(input,textarea):focus {
+  border-color:var(--neon); background:rgba(255,43,214,.09);
+  box-shadow:0 0 0 1px var(--neon),0 0 16px color-mix(in srgb,var(--neon) 45%,transparent); }
+
+/* Bouton : plein néon, texte sombre (le blanc sur ce rose serait peu lisible). */
+body.is-retro .form button {
+  background:var(--neon); color:#12031f; font-weight:600; border-radius:6px;
+  box-shadow:0 0 18px color-mix(in srgb,var(--neon) 55%,transparent); }
+body.is-retro .form button:hover:not(:disabled) {
+  background:#ff7ae6; color:#12031f;
+  box-shadow:0 0 28px color-mix(in srgb,var(--neon) 80%,transparent); }
+@media (prefers-reduced-motion: no-preference){
+  body.is-retro .form button { transition:background .15s,box-shadow .2s; } }
