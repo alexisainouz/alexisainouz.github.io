@@ -17,11 +17,11 @@ Once a week, I dedicate some of my time, for free, to a person or a company faci
 
 Business, creative work, YouTube, career, or a dish you just can't get right. What matters is a precise problem, and a sincere reason to think I can help.
 
-## What I can bring
+## What can you bring?
 
 I've been an entrepreneur for 25 years and I've made videos for 13. A former engineer and self-taught cook, I built a YouTube cooking channel from scratch, wrote a bestselling cookbook, and started a company that designs and sells its own products. Along the way I learned a fair amount about creativity, storytelling, communities, and trust.
 
-## How it works
+## How does it work?
 
 1. Pitch your challenge below.
 2. I read every pitch and pick one a week.
