@@ -249,3 +249,59 @@ body.is-wide { --wide:50vw; }
   body.is-bare.is-wide main { max-width:max(34rem,calc(var(--wide) + 2 * var(--gutter))); }
   body.is-wide main :is(p,ul,ol,h2,h3,.lede,.form) { max-width:none; }
 }
+
+/* ---------- fond rétro : grille néon (Pick Alex's Brain) ----------
+   Activé par « retro: true » dans l'en-tête de la page. Le fond est fixe,
+   derrière tout (z-index -1) : seule la grille avance, en boucle, vers le
+   spectateur. Le texte défile par-dessus, posé sur un voile sombre.
+   L'animation ne touche qu'à « transform » : la carte graphique s'en
+   charge, sans recalculer la page. Réglages : les variables ci-dessous. */
+body.is-retro {
+  --neon:      #ff2bd6;   /* couleur des lignes */
+  --neon-glow: #ff2bd6aa; /* halo des lignes */
+  --sky-top:   #07011a;
+  --sky-low:   #2a0845;
+  --horizon:   #ff6ad5;   /* lueur de l'horizon */
+  --cell:      64px;      /* taille d'une case */
+  --line:      2px;       /* épaisseur des lignes */
+  --speed:     .9s;       /* temps pour avancer d'une case */
+  --tilt:      72deg;     /* inclinaison du sol */
+  /* Le fond bleu du body passerait devant la grille : on le retire. */
+  background:transparent;
+}
+html:has(body.is-retro) { background:#07011a; }
+
+.retro-bg { position:fixed; inset:0; z-index:-1; overflow:hidden; pointer-events:none;
+  background:linear-gradient(to bottom,var(--sky-top) 0%,var(--sky-low) 50%,var(--sky-top) 50%); }
+.retro-bg::before { content:""; position:absolute; left:0; right:0; top:50%; height:2px;
+  transform:translateY(-1px); background:var(--horizon);
+  box-shadow:0 0 12px 2px var(--horizon),0 0 60px 12px color-mix(in srgb,var(--horizon) 45%,transparent); }
+/* Le sol : la moitié basse de l'écran, vue en perspective ; il s'efface vers l'horizon. */
+.retro-bg-floor { position:absolute; left:0; right:0; bottom:0; height:50%;
+  perspective:320px; perspective-origin:50% 0;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 35%);
+          mask-image:linear-gradient(to bottom,transparent 0%,#000 35%); }
+/* Le plan incliné, très large pour que ses bords ne se voient jamais. */
+.retro-bg-plane { position:absolute; left:-150%; width:400%; top:0; height:300%;
+  transform-origin:50% 0; transform:rotateX(var(--tilt)); overflow:hidden; }
+/* Les lignes dépassent d'une case en haut puis glissent d'exactement une case :
+   la boucle est invisible. */
+.retro-bg-lines { position:absolute; inset:calc(-1 * var(--cell)) 0 0 0;
+  background-image:
+    linear-gradient(to right, var(--neon) var(--line),transparent var(--line)),
+    linear-gradient(to bottom,var(--neon) var(--line),transparent var(--line));
+  background-size:var(--cell) var(--cell); background-position:50% 0;
+  filter:drop-shadow(0 0 4px var(--neon-glow));
+  animation:retro-grid var(--speed) linear infinite; will-change:transform; }
+@keyframes retro-grid { from{transform:translateY(0)} to{transform:translateY(var(--cell))} }
+@media (prefers-reduced-motion: reduce){ .retro-bg-lines{animation:none} }
+
+/* Le voile : toute la colonne de contenu repose sur un panneau sombre,
+   légèrement flouté, pour que le texte reste lisible au-dessus des néons. */
+body.is-retro main {
+  width:calc(100% - 1.5rem); margin-block:clamp(.75rem,5vh,3.5rem);
+  background:rgba(8,2,24,.78);
+  -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
+  border:1px solid color-mix(in srgb,var(--neon) 35%,transparent); border-radius:12px;
+  box-shadow:0 0 24px color-mix(in srgb,var(--neon) 18%,transparent);
+}

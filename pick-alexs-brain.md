@@ -3,6 +3,7 @@ title: Pick Alex’s Brain
 permalink: /pick-alexs-brain/
 bare: true
 wide: true
+retro: true
 image: /assets/pick-alexs-brain-share.jpg
 description: "Once a week, I dedicate some of my time, for free, to a person or a company facing a real challenge."
 ---
