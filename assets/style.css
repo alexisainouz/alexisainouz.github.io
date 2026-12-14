@@ -238,3 +238,14 @@ body.is-bare .form { margin-top:2rem; }
 
 /* Curseur fixe pendant la frappe : c'est l'arrêt qui doit se voir. */
 .say-stage.is-typing p:last-child::after{animation:none;opacity:1}
+
+/* ---------- page nue, en grand (Pick Alex's Brain) ----------
+   Activée par « wide: true » dans l'en-tête de la page. Sur ordinateur,
+   la colonne de texte occupe une part fixe de l'écran (--wide) au lieu
+   de 34 rem, et le texte la suit : les largeurs de lecture habituelles
+   sont levées. Sur téléphone, rien ne change.                        */
+body.is-wide { --wide:50vw; }
+@media (min-width:52rem){
+  body.is-bare.is-wide main { max-width:max(34rem,calc(var(--wide) + 2 * var(--gutter))); }
+  body.is-wide main :is(p,ul,ol,h2,h3,.lede,.form) { max-width:none; }
+}

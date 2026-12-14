@@ -25,7 +25,7 @@
 <meta name="theme-color" content="#2b3bf0">
 <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 </head>
-<body class="{% if page.home %}is-home{% endif %}{% if page.bare %} is-bare{% endif %}">
+<body class="{% if page.home %}is-home{% endif %}{% if page.bare %} is-bare{% endif %}{% if page.wide %} is-wide{% endif %}">
 
 {% unless page.bare %}<header class="site">
   <a class="wordmark" href="{{ '/' | relative_url }}">{{ site.profile.name }}</a>

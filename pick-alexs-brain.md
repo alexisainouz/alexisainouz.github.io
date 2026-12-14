@@ -2,6 +2,7 @@
 title: Pick Alex’s Brain
 permalink: /pick-alexs-brain/
 bare: true
+wide: true
 image: /assets/pick-alexs-brain-share.jpg
 description: "Once a week, I give 30 minutes of my time, for free, to someone facing a real challenge."
 ---
