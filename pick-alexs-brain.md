@@ -11,7 +11,7 @@ description: "Once a week, I give 30 minutes of my time, for free, to someone fa
 
 # Pick Alex's Brain
 
-Once a week, I dedicate some of my time, for free, to someone facing a real challenge.
+Once a week, I dedicate some of my time, for free, to a person or a company facing a real challenge.
 {: .lede}
 
 Business, creative work, YouTube, career, or a dish you just can't get right. What matters is a precise problem, and a sincere reason to think I can help.
