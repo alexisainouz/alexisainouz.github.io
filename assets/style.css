@@ -348,63 +348,73 @@ body.is-retro .form button:hover:not(:disabled) {
 @media (prefers-reduced-motion: no-preference){
   body.is-retro .form button { transition:background .15s,box-shadow .2s; } }
 
-/* ---------- page rétro, sur téléphone : une conversation ----------
+/* ---------- page rétro : une conversation ----------
    Le visiteur pose les questions (les intertitres) : bulles cyan, à droite.
    Alex répond (les paragraphes) : bulles rose néon, à gauche.
    Dans le formulaire, les rôles s'inversent, comme dans une vraie
    discussion : Alex pose les questions, le visiteur répond dans les champs. */
-@media (max-width:51.99rem){
-  body.is-retro { --me:#00e5ff; }
-  body.is-retro main{background:none;border:0;box-shadow:none;
-    -webkit-backdrop-filter:none;backdrop-filter:none;width:100%;padding-inline:.9rem}
-  body.is-retro main > h1{margin-inline:.2rem}
+body.is-retro { --me:#00e5ff; }
+body.is-retro main{background:none;border:0;box-shadow:none;
+  -webkit-backdrop-filter:none;backdrop-filter:none;width:100%;padding-inline:.9rem}
+body.is-retro main > h1{margin-inline:.2rem}
 
-  /* Bulle commune */
-  body.is-retro main > :is(p,ol,ul,h2),
-  body.is-retro .form.is-long label{
-    position:relative;width:fit-content;max-width:86%;
-    padding:.6rem .85rem;border-radius:14px;margin:0 0 .45rem;
-    -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
-    font-size:1rem;line-height:1.45}
+/* Bulle commune */
+body.is-retro main > :is(p,ol,ul,h2),
+body.is-retro .form.is-long label{
+  position:relative;width:fit-content;max-width:86%;
+  padding:.6rem .85rem;border-radius:14px;margin:0 0 .45rem;
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+  font-size:1rem;line-height:1.45}
 
-  /* Alex : à gauche, rose */
-  body.is-retro main > :is(p,ol,ul),
-  body.is-retro .form.is-long label{
-    margin-right:auto;border-top-left-radius:4px;color:#fdeefc;
-    background:color-mix(in srgb,var(--neon) 16%,rgba(10,3,30,.9));
-    border:1px solid color-mix(in srgb,var(--neon) 55%,transparent);
-    box-shadow:0 0 14px color-mix(in srgb,var(--neon) 22%,transparent)}
-  body.is-retro main > .lede{font-size:1.0625rem;color:#ffd6f6}
-  body.is-retro main > ol{padding-left:2rem}
-  /* Le nom, au-dessus de la première bulle d'Alex. */
-  body.is-retro main > .lede:not(.is-sent)::before{content:"Alex";display:block;
-    font-size:.75rem;font-weight:600;letter-spacing:.04em;color:var(--neon);margin-bottom:.15rem}
+/* Alex : à gauche, rose */
+body.is-retro main > :is(p,ol,ul),
+body.is-retro .form.is-long label{
+  margin-right:auto;border-top-left-radius:4px;color:#fdeefc;
+  background:color-mix(in srgb,var(--neon) 16%,rgba(10,3,30,.9));
+  border:1px solid color-mix(in srgb,var(--neon) 55%,transparent);
+  box-shadow:0 0 14px color-mix(in srgb,var(--neon) 22%,transparent)}
+body.is-retro main > .lede{font-size:1.0625rem;color:#ffd6f6}
+body.is-retro main > ol{padding-left:2rem}
+/* Le nom, au-dessus de la première bulle d'Alex. */
+body.is-retro main > .lede:not(.is-sent)::before{content:"Alex";display:block;
+  font-size:.75rem;font-weight:600;letter-spacing:.04em;color:var(--neon);margin-bottom:.15rem}
 
-  /* Visiteur : à droite, cyan, avec les deux coches « lu ». */
-  body.is-retro main > h2{
-    margin:1.6rem 0 .8rem auto;border-top-right-radius:4px;
-    text-transform:none;letter-spacing:0;font-weight:500;color:#e9fdff;
-    background:color-mix(in srgb,var(--me) 16%,rgba(3,14,28,.9));
-    border:1px solid color-mix(in srgb,var(--me) 60%,transparent);
-    box-shadow:0 0 14px color-mix(in srgb,var(--me) 25%,transparent)}
-  body.is-retro main > h2::after{content:"✓✓";margin-left:.5rem;font-size:.7rem;
-    letter-spacing:-.15em;color:var(--me);vertical-align:.05em}
+/* Visiteur : à droite, cyan, avec les deux coches « lu ». */
+body.is-retro main > h2{
+  margin:1.6rem 0 .8rem auto;border-top-right-radius:4px;
+  text-transform:none;letter-spacing:0;font-weight:500;color:#e9fdff;
+  background:color-mix(in srgb,var(--me) 16%,rgba(3,14,28,.9));
+  border:1px solid color-mix(in srgb,var(--me) 60%,transparent);
+  box-shadow:0 0 14px color-mix(in srgb,var(--me) 25%,transparent)}
+body.is-retro main > h2::after{content:"✓✓";margin-left:.5rem;font-size:.7rem;
+  letter-spacing:-.15em;color:var(--me);vertical-align:.05em}
 
-  /* Formulaire : Alex demande, le visiteur répond. */
-  body.is-retro .form.is-long{margin-top:1.6rem}
-  body.is-retro .form.is-long .row{margin-bottom:1.1rem}
-  body.is-retro .form.is-long :is(input[type=text],input[type=email],textarea){
-    display:block;width:86%;margin-left:auto;border-radius:14px;border-top-right-radius:4px;
-    background:color-mix(in srgb,var(--me) 10%,rgba(3,14,28,.92));
-    border:1px solid color-mix(in srgb,var(--me) 45%,transparent)}
-  body.is-retro .form.is-long :is(input,textarea):focus{border-color:var(--me);
-    background:color-mix(in srgb,var(--me) 14%,rgba(3,14,28,.92));
-    box-shadow:0 0 0 1px var(--me),0 0 16px color-mix(in srgb,var(--me) 45%,transparent)}
-  body.is-retro .form .count{width:86%;margin-left:auto}
-  /* Envoyer, c'est le geste du visiteur : le bouton passe au cyan. */
-  body.is-retro .form.is-long button{display:block;margin-left:auto;border-radius:14px;
-    background:var(--me);color:#021018;
-    box-shadow:0 0 18px color-mix(in srgb,var(--me) 55%,transparent)}
-  body.is-retro .form.is-long button:hover:not(:disabled){background:#7ff3ff;color:#021018;
-    box-shadow:0 0 28px color-mix(in srgb,var(--me) 80%,transparent)}
+/* Formulaire : Alex demande, le visiteur répond. */
+body.is-retro .form.is-long{margin-top:1.6rem}
+body.is-retro .form.is-long .row{margin-bottom:1.1rem}
+body.is-retro .form.is-long :is(input[type=text],input[type=email],textarea){
+  display:block;width:86%;margin-left:auto;border-radius:14px;border-top-right-radius:4px;
+  background:color-mix(in srgb,var(--me) 10%,rgba(3,14,28,.92));
+  border:1px solid color-mix(in srgb,var(--me) 45%,transparent)}
+body.is-retro .form.is-long :is(input,textarea):focus{border-color:var(--me);
+  background:color-mix(in srgb,var(--me) 14%,rgba(3,14,28,.92));
+  box-shadow:0 0 0 1px var(--me),0 0 16px color-mix(in srgb,var(--me) 45%,transparent)}
+body.is-retro .form .count{width:86%;margin-left:auto}
+/* Envoyer, c'est le geste du visiteur : le bouton passe au cyan. */
+body.is-retro .form.is-long button{display:block;margin-left:auto;border-radius:14px;
+  background:var(--me);color:#021018;
+  box-shadow:0 0 18px color-mix(in srgb,var(--me) 55%,transparent)}
+body.is-retro .form.is-long button:hover:not(:disabled){background:#7ff3ff;color:#021018;
+  box-shadow:0 0 28px color-mix(in srgb,var(--me) 80%,transparent)}
+
+/* Sur ordinateur, la même conversation, dans la colonne centrale (la moitié
+   de l'écran) : les bulles n'en prennent que les trois quarts, comme dans une
+   messagerie. Plus de grand panneau sombre : chaque bulle a son propre voile. */
+@media (min-width:52rem){
+  body.is-retro main{padding-inline:var(--gutter)}
+  body.is-retro.is-wide main > :is(p,ol,ul,h2),
+  body.is-retro.is-wide .form.is-long label{max-width:75%;font-size:1.0625rem}
+  body.is-retro .form.is-long :is(input[type=text],input[type=email],textarea),
+  body.is-retro .form .count{width:75%}
+  body.is-retro main > .call{max-width:75%;margin-right:auto}
 }
