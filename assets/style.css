@@ -356,7 +356,11 @@ body.is-retro .form button:hover:not(:disabled) {
 body.is-retro { --me:#00e5ff; }
 body.is-retro main{background:none;border:0;box-shadow:none;
   -webkit-backdrop-filter:none;backdrop-filter:none;width:100%;padding-inline:.9rem}
-body.is-retro main > h1{margin-inline:.2rem}
+/* Le titre et l'image prennent toute la largeur de la conversation.
+   Le titre se cale sur la largeur de la colonne (unité cqi : % de la
+   largeur de main) ; 13.6cqi = « PICK ALEX’S BRAIN » en Anton, penché. */
+body.is-retro main{container-type:inline-size}
+body.is-retro main > h1{margin-inline:0;white-space:nowrap;font-size:13.6cqi}
 
 /* Bulle commune */
 body.is-retro main > :is(p,ol,ul,h2),
@@ -416,5 +420,4 @@ body.is-retro .form.is-long button:hover:not(:disabled){background:#7ff3ff;color
   body.is-retro.is-wide .form.is-long label{max-width:75%;font-size:1.0625rem}
   body.is-retro .form.is-long :is(input[type=text],input[type=email],textarea),
   body.is-retro .form .count{width:75%}
-  body.is-retro main > .call{max-width:75%;margin-right:auto}
 }

@@ -48,17 +48,17 @@ Please don't apply just to say hello. I'd genuinely love to, but this slot is fo
 
   <!-- Les « name » ci-dessous sont les intitulés que tu liras dans le mail. -->
   <div class="row">
-    <label for="p-name">Name</label>
+    <label for="p-name">Name?</label>
     <input id="p-name" type="text" name="name" required autocomplete="name">
   </div>
 
   <div class="row">
-    <label for="p-mail">Email</label>
+    <label for="p-mail">Email?</label>
     <input id="p-mail" type="email" name="email" required autocomplete="email">
   </div>
 
   <div class="row">
-    <label for="p-link">A link about you or your project: website, LinkedIn, channel… <span class="opt">(optional)</span></label>
+    <label for="p-link">A link about you or your project? Website, LinkedIn, channel… <span class="opt">(optional)</span></label>
     <input id="p-link" type="text" name="Link" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false">
   </div>
 
@@ -68,7 +68,7 @@ Please don't apply just to say hello. I'd genuinely love to, but this slot is fo
   </div>
 
   <div class="row">
-    <label for="p-challenge">Your challenge, in three sentences</label>
+    <label for="p-challenge">Your challenge, in three sentences?</label>
     <textarea id="p-challenge" name="Challenge" rows="5" required maxlength="600"></textarea>
   </div>
 
