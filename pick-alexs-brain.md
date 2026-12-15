@@ -8,7 +8,7 @@ image: /assets/pick-alexs-brain-share.jpg
 description: "Once a week, I dedicate some of my time, for free, to a person or a company facing a real challenge."
 ---
 
-<figure class="call"><img src="/assets/pick-alexs-brain.webp" width="1200" height="757" alt="Alex on a video call, smiling, headphones on."></figure>
+<figure class="call"><img src="/assets/4o42y3reuh.webp" width="1400" height="766" alt="Alex on a video call with a guest, both wearing headphones."></figure>
 
 # Pick Alex's Brain
 
