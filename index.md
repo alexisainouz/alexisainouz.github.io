@@ -37,10 +37,8 @@ permalink: /
 
         <p>I have been an
         <a href="{{ site.links[2].url }}" rel="me noopener" target="_blank">entrepreneur</a>
-        for more than twenty years. I also
-        <a href="{{ site.links_secondary[0].url }}" rel="me noopener" target="_blank">freelance</a>
-        as a creative director, and as a
-        <a href="{{ '/contact/' | relative_url }}">speaker</a>.</p>
+        for more than twenty years. If you face a real challenge, try to
+        <a href="{{ '/pick-alexs-brain/' | relative_url }}">pick my brain</a>.</p>
 
         <p><a href="{{ '/contact/' | relative_url }}">Say hello</a> ;)</p>
 
