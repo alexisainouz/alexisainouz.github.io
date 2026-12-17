@@ -107,34 +107,62 @@
      redevient tenable.                                                      */
   const SOUND_RATE = 1;
 
-  const L = {
-    yt:   real.querySelector('a[href*="youtube"]')?.href      || '#',
-    book: real.querySelector('a[href*="amazon"]')?.href       || '#',
-    co:   real.querySelector('a[href*="salutcompany"]')?.href || '#',
-    li:   real.querySelector('a[href*="linkedin"]')?.href     || '#',
-    malt: real.querySelector('a[href*="malt"]')?.href         || '#',
-    lab: '/lab/', contact: '/contact/', pizza: '/lab/pizza-dough/',
-  };
+  /* ---------- ce qui s'écrit : le texte de la page, lu dans la page ----------
+     L'animation rejoue exactement le texte de index.md, paragraphe par paragraphe,
+     liens compris. Il n'en existe aucune copie ici : modifier index.md suffit, et
+     ce qui s'écrit ne peut plus différer de ce qui reste affiché à la fin.
 
-  // t = texte · a = lien · c = mot pensé puis corrigé · typo = faute rattrapée
-  // smile = le portrait passe au sourire, pendant que la ligne s'écrit
-  const SCRIPT = [
-    { t: 'I’m Alexis Gabriel Aïnouz — Alex is fine.' }, { p: 1 },
-    { t: 'I started making ' }, { c: ['obsessive', 'thorough'] },
-    { t: ' food films on ' }, { a: [L.yt, 'YouTube'] },
-    { t: ', 235 million views ago. Along the way I wrote ' },
-    { a: [L.book, 'a bestselling cookbook'] },
-    { t: ', and started ' }, { a: [L.co, 'a company'] },
-    { t: ' that makes ' }, { c: ['expensive', 'dream'] },
-    { t: ' tools for cooks.' }, { p: 1 },
-    { t: 'I have been an ' }, { a: [L.li, 'entrepreneur'] },
-    { t: ' for more than twenty years. I also ' }, { a: [L.malt, 'freelance'] },
-    { t: ' as a creative director, and as a ' }, { a: [L.contact, 'speaker'] }, { t: '.' },
-    { p: 1 },
-    { smile: 1 }, { a: [L.contact, 'Say hello'] }, { t: ' ;)' }, { ps: 1 },
-    { t: 'PS — yes, ' }, { a: [L.pizza, 'the pizza calculator'] },
-    { t: ' still exists.' },
-  ];
+     Deux réglages seulement vivent dans ce fichier :
+     – les mots tapés, regardés, puis corrigés (le premier jet, puis le bon mot).
+       Si le bon mot disparaît du texte, la correction disparaît avec lui ;
+     – le moment du sourire : au début du paragraphe marqué data-smile dans
+       index.md, ou à défaut du dernier paragraphe avant le PS.              */
+  const SECOND_THOUGHTS = { thorough: 'obsessive', dream: 'expensive' };
+
+  const SCRIPT = (() => {
+    const out = [], used = new Set();
+    const paras = [...real.querySelectorAll(':scope > p')];
+    const smileAt = real.querySelector(':scope > p[data-smile]')
+      || paras.filter(p => !p.classList.contains('say-end')).pop();
+
+    // Un texte ordinaire, découpé autour des mots qu'on corrige.
+    const pushText = str => {
+      for (;;) {
+        const left = Object.keys(SECOND_THOUGHTS).filter(w => !used.has(w));
+        const m = left.length && new RegExp('\\b(' + left.join('|') + ')\\b').exec(str);
+        if (!m) break;
+        used.add(m[1]);
+        if (m.index) out.push({ t: str.slice(0, m.index) });
+        out.push({ c: [SECOND_THOUGHTS[m[1]], m[1]] });
+        str = str.slice(m.index + m[1].length);
+      }
+      if (str) out.push({ t: str });
+    };
+
+    paras.forEach((p, i) => {
+      if (i) out.push(p.classList.contains('say-end') ? { ps: 1 } : { p: 1 });
+      if (p === smileAt) out.push({ smile: 1 });
+      // Les blancs sont réduits comme le navigateur les réduit à l'affichage.
+      let space = true;
+      const items = [];
+      p.childNodes.forEach(n => {
+        if (n.nodeType !== 1 && n.nodeType !== 3) return;   // commentaires ignorés
+        let txt = n.textContent.replace(/\s+/g, ' ');
+        if (space && txt.startsWith(' ')) txt = txt.slice(1);
+        if (!txt) return;
+        space = txt.endsWith(' ');
+        items.push({ n, txt });
+      });
+      const last = items[items.length - 1];
+      if (last && last.txt.endsWith(' ')) last.txt = last.txt.slice(0, -1);
+      items.forEach(({ n, txt }) => {
+        if (!txt) return;
+        if (n.nodeType === 3) pushText(txt);
+        else out.push({ el: n.nodeName.toLowerCase(), href: n.getAttribute('href'), t: txt });
+      });
+    });
+    return out;
+  })();
 
   const REST = { '.': 540, '!': 540, '?': 540, ':': 300, ';': 300, ',': 190, '—': 240 };
   const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -296,12 +324,14 @@
     await wait(600);
     for (const step of SCRIPT) {
       if (stopped) return;
-      if (step.t) await type(step.t);
-      else if (step.a) {
-        const link = document.createElement('a');
-        link.href = step.a[0]; node.appendChild(link); node = link;
-        await type(step.a[1]); node = para;
+      if (step.el) {
+        // Un lien, ou un mot en gras : la même balise que sur la page.
+        const el = document.createElement(step.el);
+        if (step.href) el.setAttribute('href', step.href);
+        node.appendChild(el); node = el;
+        await type(step.t); node = para;
       }
+      else if (step.t) await type(step.t);
       else if (step.typo) {
         await type(step.typo); await wait(300);
         await erase(step.typo.length); await type(step.fix);

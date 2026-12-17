@@ -25,6 +25,9 @@ permalink: /
     <div class="hero-type">
       <h1 class="sr-only">{{ site.profile.name }}</h1>
 
+      <!-- L'animation de frappe rejoue exactement ce texte : modifie-le ici,
+           elle suit d'elle-même. Le sourire part au début du paragraphe marqué
+           data-smile, ou à défaut du dernier paragraphe avant le PS. -->
       <div class="say">
         <p>I’m Alexis Gabriel Aïnouz — Alex is fine.</p>
 
@@ -50,4 +53,4 @@ permalink: /
   </div>
 </section>
 
-<script src="{{ '/assets/type.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/type.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

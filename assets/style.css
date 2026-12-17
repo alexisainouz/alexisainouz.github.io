@@ -86,23 +86,45 @@ a { color:inherit; }
 
 /* Écran en largeur : la vidéo occupe tout l'écran, sans masque ni dégradé. Le texte est
    posé sur le vrai décor, à droite du personnage, à cheval sur le mur et le frigo.
-   La colonne de texte ne doit jamais empiéter sur la main : celle-ci s'arrête à 53 % de
-   la largeur de l'image affichée, qui est la plus grande de la fenêtre (cover) ou de
-   135 % de sa hauteur (le rapport de la vidéo). D'où le calcul de max-width.
-   En portrait (téléphone, tablette), on reste sur la mise en page empilée plus haut. */
+   En portrait (téléphone, tablette), on reste sur la mise en page empilée plus haut.
+
+   Le cadrage tient en trois règles :
+   1. on est un peu plus près d'Alex que l'écran ne l'exige (--zoom) ;
+   2. le personnage et le texte forment un seul bloc, centré dans la fenêtre : la marge
+      entre le bord gauche et le personnage égale celle entre la fin du texte et le bord
+      droit (--m) ;
+   3. le haut de la tête et le haut du texte sont à la même hauteur (--t).
+   La vidéo n'est plus cadrée par « cover » : on calcule sa taille (--s, --w) et sa place
+   (--x, --y), sans jamais découvrir un bord de l'écran.
+
+   Repères du personnage dans l'image, en part de la largeur et de la hauteur de la vidéo,
+   relevés sur la dernière image du sourire (l'état au repos de la page) : bord gauche
+   18,7 %, bord droit (la main) 52,6 %, haut de la tête 37,2 %. À relever de nouveau si
+   la vidéo change. Le rapport largeur / hauteur de la vidéo est 1,35. */
 @media (min-width:52rem) and (min-aspect-ratio:5/4){
-  /* --t : le haut du texte ET le haut de la tête, au même niveau (environ 21 % de la
-     hauteur de l'écran, moins si le texte ne tiendrait plus en bas : il fait environ
-     42 rem de haut). La vidéo est affichée à la taille « cover » : S = sa hauteur
-     affichée, la tête est à 36 % de cette hauteur. On la décale pour que la tête
-     tombe sur --t, sans jamais découvrir un bord. */
-  .hero{align-items:flex-start;--t:min(21svh,calc(100svh - 42.5rem));
-    --s:max(74vw,100svh)}
-  .hero-bg{height:100%;
-    object-position:100% clamp(calc(100svh - var(--s)),calc(var(--t) - .36 * var(--s)),0px);
+  .hero{align-items:flex-start;
+    --zoom:1.12;
+    --p-left:.187; --p-right:.526; --p-top:.372;
+    --t:min(21svh,calc(100svh - 42.5rem));
+    --s:calc(var(--zoom) * max(74.07vw,100svh));    /* hauteur affichée de la vidéo */
+    --w:calc(1.35 * var(--s));                       /* largeur affichée */
+    --pw:calc((var(--p-right) - var(--p-left)) * var(--w));   /* largeur du personnage */
+    --gap:clamp(1.5rem,4vw,4.5rem);                  /* entre la main et le texte */
+    /* --m : la marge visée, de chaque côté du bloc. --x : où il faut poser la vidéo
+       pour l'obtenir — sauf si elle découvrirait le bord droit ; elle s'arrête alors,
+       et c'est le texte qui se resserre (--tw), pour que la marge de droite égale
+       quand même celle de gauche. */
+    --m:max(var(--gutter),(100vw - var(--pw) - var(--gap) - 31rem) / 2);
+    --x:clamp(100vw - var(--w),var(--m) - var(--p-left) * var(--w),0px);
+    --tw:max(18rem,min(31rem,100vw - 2 * (var(--x) + var(--p-left) * var(--w)) - var(--pw) - var(--gap)));
+    --y:clamp(100svh - var(--s),var(--t) - var(--p-top) * var(--s),0px)}
+  .hero-bg{width:var(--w);height:var(--s);max-width:none;left:var(--x);top:var(--y);
+    object-fit:cover;object-position:50% 50%;
     -webkit-mask-image:none;mask-image:none}
-  .hero-inner{padding-top:max(1.5rem,var(--t))}
-  .hero-type{max-width:min(33rem,calc(.47 * max(100vw,135vh) - var(--gutter) - 1.5rem))}
+  .hero-inner{max-width:none;margin:0;justify-content:flex-start;
+    padding-top:max(1.5rem,var(--t));padding-right:0;
+    padding-left:calc(var(--x) + var(--p-right) * var(--w) + var(--gap))}
+  .hero-type{max-width:var(--tw)}
 }
 
 /* ───────────── PAGES INTERNES ───────────── */
@@ -421,3 +443,23 @@ body.is-retro .form.is-long button:hover:not(:disabled){background:#7ff3ff;color
   body.is-retro .form.is-long :is(input[type=text],input[type=email],textarea),
   body.is-retro .form .count{width:75%}
 }
+
+/* ---------- bouton de la musique 8-bit (Pick Alex's Brain) ----------
+   Posé dans le coin, hors du texte, et créé par assets/chiptune.js : sans
+   JavaScript, il n'existe pas. Éteint : discret. Allumé : il prend le cyan
+   du visiteur et pulse au rythme de la grille, comme la musique. */
+.music-btn{position:fixed;right:clamp(.75rem,3vw,2rem);bottom:clamp(.75rem,3vw,2rem);z-index:20;
+  display:flex;align-items:center;gap:.5rem;padding:.55rem .9rem;cursor:pointer;
+  font:600 .72rem/1 'Instrument Sans',ui-sans-serif,system-ui,sans-serif;
+  letter-spacing:.12em;text-transform:uppercase;
+  color:#ffc3f2;background:rgba(8,2,24,.82);
+  border:1px solid color-mix(in srgb,#ff2bd6 55%,transparent);border-radius:999px;
+  box-shadow:0 0 14px color-mix(in srgb,#ff2bd6 25%,transparent);
+  transition:color .15s,border-color .15s,box-shadow .2s}
+.music-btn:hover{color:#fff;border-color:#ff2bd6}
+.music-btn svg{width:1rem;height:1rem;fill:none;stroke:currentColor;stroke-width:1.8;
+  stroke-linecap:round;stroke-linejoin:round}
+.music-btn[aria-pressed="true"]{color:#021018;background:#00e5ff;border-color:#00e5ff;
+  animation:music-pulse .45s ease-out infinite}
+@keyframes music-pulse{0%{box-shadow:0 0 22px #00e5ffcc}100%{box-shadow:0 0 6px #00e5ff44}}
+@media (prefers-reduced-motion: reduce){.music-btn[aria-pressed="true"]{animation:none}}

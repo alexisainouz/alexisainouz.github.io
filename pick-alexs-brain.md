@@ -147,8 +147,23 @@ Please don't apply just to say hello. I'd genuinely love to, but this slot is fo
       sent.scrollIntoView({ behavior: 'smooth', block: 'center' });
       sent.focus({ preventScroll: true });
     } catch (err) {
+      /* La page n'a pas pu lire la réponse (TypeError) : coupure réseau, ou contrôle
+         anti-robot de Cloudflare, qui protège Web3Forms et ne se laisse pas passer par
+         un envoi en arrière-plan. On envoie alors le formulaire à l'ancienne : le
+         navigateur va sur la page de Web3Forms, qui peut afficher son contrôle à un
+         humain puis confirmer l'envoi. Le texte tapé part quand même. */
+      if (err instanceof TypeError && !f.dataset.fallback) {
+        f.dataset.fallback = '1';
+        f.elements.subject.value = data.get('subject');
+        note.textContent = 'Sending…';
+        HTMLFormElement.prototype.submit.call(f);
+        return;
+      }
       // On ne vide jamais le formulaire sur erreur : le texte tapé doit survivre.
-      note.textContent = 'Something went wrong. Please try again in a moment.';
+      // Le message de Web3Forms, s'il en a donné un, s'affiche : c'est la vraie raison.
+      console.error('Pick form:', err);
+      const why = err && err.message && isNaN(err.message) ? ' (' + err.message + ')' : '';
+      note.textContent = 'Something went wrong' + why + '. Please try again in a moment.';
       note.className = 'form-note ko';
       btn.disabled = false;
     }
@@ -159,3 +174,6 @@ Please don't apply just to say hello. I'd genuinely love to, but this slot is fo
 <p>The form is being set up. In the meantime, reach me through
 <a href="{{ site.links[2].url }}" rel="me noopener" target="_blank">LinkedIn</a>.</p>
 {% endif %}
+
+<!-- La musique 8-bit et son bouton (coin bas droit). Tout est dans ce fichier. -->
+<script src="{{ '/assets/chiptune.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

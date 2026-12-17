@@ -78,8 +78,22 @@ write below and it reaches me directly.</p>
       f.remove();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch (err) {
+      /* La page n'a pas pu lire la réponse (TypeError) : coupure réseau, ou contrôle
+         anti-robot de Cloudflare, qui protège Web3Forms et ne se laisse pas passer par
+         un envoi en arrière-plan. On envoie alors le formulaire à l'ancienne : le
+         navigateur va sur la page de Web3Forms, qui peut afficher son contrôle à un
+         humain puis confirmer l'envoi. Le message tapé part quand même. */
+      if (err instanceof TypeError && !f.dataset.fallback) {
+        f.dataset.fallback = '1';
+        note.textContent = 'Sending…';
+        HTMLFormElement.prototype.submit.call(f);
+        return;
+      }
       // On ne vide jamais le formulaire sur erreur : le texte tapé doit survivre.
-      note.textContent = 'Something went wrong. Please try again in a moment.';
+      // Le message de Web3Forms, s'il en a donné un, s'affiche : c'est la vraie raison.
+      console.error('Contact form:', err);
+      const why = err && err.message && isNaN(err.message) ? ' (' + err.message + ')' : '';
+      note.textContent = 'Something went wrong' + why + '. Please try again in a moment.';
       note.className = 'form-note ko';
       btn.disabled = false;
     }
