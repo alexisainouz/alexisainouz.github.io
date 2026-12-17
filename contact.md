@@ -2,6 +2,7 @@
 title: Contact
 permalink: /contact/
 bare: true
+grain: true
 description: Get in touch.
 ---
 

@@ -25,7 +25,7 @@
 <meta name="theme-color" content="#2b3bf0">
 <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 </head>
-<body class="{% if page.home %}is-home{% endif %}{% if page.bare %} is-bare{% endif %}{% if page.wide %} is-wide{% endif %}{% if page.retro %} is-retro{% endif %}">
+<body class="{% if page.home %}is-home{% endif %}{% if page.bare %} is-bare{% endif %}{% if page.wide %} is-wide{% endif %}{% if page.retro %} is-retro{% endif %}{% if page.grain %} has-grain{% endif %}">
 {% if page.retro %}<!-- Fond animé : grille néon fixe, décorative. -->
 <div class="retro-bg" aria-hidden="true"><div class="retro-bg-floor"><div class="retro-bg-plane"><div class="retro-bg-lines"></div></div></div></div>{% endif %}
 
