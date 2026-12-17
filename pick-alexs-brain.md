@@ -15,7 +15,7 @@ description: "Once a week, I dedicate some of my time, for free, to a person or 
 Once a week, I dedicate some of my time, for free, to a person or a company facing a real challenge.
 {: .lede}
 
-Business, creative work, YouTube, career, or a dish you just can't get right. What matters is a precise problem, and a sincere reason to think I can help.
+Creative work, YouTube, business, career, or a dish you just can't get right. What matters is a precise problem, and a sincere reason to think I can help.
 
 ## What can you bring?
 
