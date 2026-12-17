@@ -452,6 +452,24 @@ body.is-retro .form.is-long button:hover:not(:disabled){background:#7ff3ff;color
   body.is-retro .form .count{width:75%}
 }
 
+/* ---------- Pick Alex's Brain, une fois le pitch envoyé ----------
+   Le script de la page ajoute « is-done » au corps. Même mise en page que la
+   confirmation de Contact (titre, phrase, retour, au centre de l'écran), dans le
+   style de la page : titre néon, texte rose, grille et musique. Plus de bulles. */
+/* Le bloc se pose dans le ciel, juste au-dessus de l'horizon (au milieu de
+   l'écran) : la ligne lumineuse ne traverse jamais le texte. */
+body.is-retro.is-done{min-height:50svh;align-content:end}
+body.is-retro.is-done main{margin-bottom:0;padding-top:clamp(1.5rem,5vh,3rem);padding-bottom:2.25rem}
+/* Le titre tient sur une ligne et remplit la colonne, comme « PICK ALEX'S BRAIN ». */
+body.is-retro.is-done main > h1{font-size:22cqi;margin-bottom:.75rem}
+body.is-retro.is-done main > :is(.lede,.back){width:auto;max-width:none;padding:0;
+  background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;
+  text-shadow:0 0 12px #07011a,0 0 4px #07011a}
+body.is-retro.is-done main > .lede{font-size:1.25rem;line-height:1.5;color:#ffd6f6}
+body.is-retro.is-done main > .lede::before{content:none}
+body.is-retro.is-done main > .back{margin-top:2rem}
+body.is-retro.is-done .back a{color:#ffc3f2}
+
 /* ---------- bouton de la musique 8-bit (Pick Alex's Brain) ----------
    Posé dans le coin, hors du texte, et créé par assets/chiptune.js : sans
    JavaScript, il n'existe pas. Éteint : discret. Allumé : il prend le cyan

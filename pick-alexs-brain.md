@@ -30,7 +30,10 @@ I've been an entrepreneur for 25 years and I've made videos for 13. A former eng
 
 Please don't apply just to say hello. I'd genuinely love to, but this slot is for solving real challenges only.
 
-<p class="lede is-sent" id="sent" hidden role="status" tabindex="-1">Thank you. I read every pitch myself. If yours is picked, I’ll write to you to find a time.</p>
+<!-- Après l'envoi, la page prend la mise en page de la confirmation de Contact :
+     « Thank you. » en titre (posé par le script plus bas), cette phrase dessous, puis
+     le retour à l'accueil — dans le style de cette page (néon, grille, musique). -->
+<p class="lede" id="sent" hidden role="status">I read every pitch myself. If yours is picked, I’ll write to you to find a time.</p>
 
 <p class="back" hidden><a href="{{ '/' | relative_url }}">← Back home</a></p>
 
@@ -138,14 +141,21 @@ Please don't apply just to say hello. I'd genuinely love to, but this slot is fo
       // Web3Forms peut répondre 200 avec { success: false } : le code HTTP ne suffit pas.
       const res = await r.json().catch(() => ({}));
       if (!r.ok || res.success === false) throw new Error(res.message || r.status);
-      /* Le formulaire a fini son travail : il disparaît, la confirmation
-         prend sa place et reçoit le focus (lue par les lecteurs d'écran). */
+      /* Le formulaire a fini son travail. La page reprend la mise en page de la
+         confirmation de Contact — « Thank you. » en titre, la phrase dessous, le retour
+         à l'accueil, au centre de l'écran — sans quitter son style : la grille néon
+         et la musique restent. Le texte de la conversation et l'image s'en vont.     */
+      const main = document.querySelector('main');
+      const title = main.querySelector('h1');
       const sent = document.getElementById('sent');
-      f.remove();
+      const back = document.querySelector('.back');
+      [...main.children].forEach(el => { if (![title, sent, back].includes(el)) el.remove(); });
+      title.textContent = 'Thank you.';
       sent.hidden = false;
-      document.querySelector('.back').hidden = false;
-      sent.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      sent.focus({ preventScroll: true });
+      back.hidden = false;
+      document.body.classList.remove('is-wide');
+      document.body.classList.add('is-done');
+      window.scrollTo(0, 0);
     } catch (err) {
       /* La page n'a pas pu lire la réponse (TypeError) : coupure réseau, ou contrôle
          anti-robot de Cloudflare, qui protège Web3Forms et ne se laisse pas passer par
