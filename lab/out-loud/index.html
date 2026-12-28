@@ -1,0 +1,95 @@
+<!doctype html>
+<!--
+  Out loud : on appuie sur le bouton rouge, on parle, les images suivent.
+  Page autonome : Jekyll la recopie telle quelle, aucun gabarit.
+    app.js    le micro, les images, l'écran
+    ear.js    la transcription (Whisper), dans le navigateur
+    sense.js  le SDK Anthropic, chargé seulement si une clé est saisie
+  Aucune clé ne doit être écrite dans ces fichiers : le dépôt est public.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Out loud — Alexis Aïnouz</title>
+<meta name="description" content="Press the button and speak. The pictures follow.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<style>
+  :root { color-scheme:dark; --red:#e10d0d; --level:0; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; height:100%; background:#000; color:#fff; overflow:hidden;
+              font:15px/1.5 'Instrument Sans',system-ui,sans-serif; }
+  #stage, #stage img { position:fixed; inset:0; width:100%; height:100%; }
+  #stage img { object-fit:cover; opacity:0; transition:opacity 1.8s ease; }
+  #stage img.on { opacity:1; }
+
+  #button { position:fixed; left:50%; top:50%; width:132px; height:132px; padding:0;
+            margin:-66px 0 0 -66px; border:0; border-radius:50%; background:var(--red);
+            cursor:pointer; transition:transform .5s ease, box-shadow .12s linear;
+            -webkit-tap-highlight-color:transparent; }
+  #button:hover { background:#f51919; }
+  #button:focus-visible { outline:2px solid #fff; outline-offset:6px; }
+  /* À l'écoute, le bouton se fait petit et bat avec la voix : c'est aussi le témoin du micro. */
+  body.listening #button { transform:scale(.24);
+    box-shadow:0 0 0 calc(var(--level) * 130px) rgb(225 13 13 / .35); }
+  body.loading #button { animation:breathe 1.6s ease-in-out infinite; }
+  @keyframes breathe { 50% { opacity:.45; } }
+
+  #note { position:fixed; left:0; right:0; top:calc(50% + 100px); margin:0 auto; padding:0 24px;
+          max-width:34rem; text-align:center; color:#bbb; text-shadow:0 0 6px #000; }
+  #credit { position:fixed; left:16px; bottom:12px; max-width:60vw; font-size:12px;
+            color:#fff; opacity:.65; text-decoration:none; text-shadow:0 0 4px #000,0 0 2px #000; }
+  #credit:hover { opacity:1; }
+  #more { position:fixed; right:8px; bottom:4px; padding:8px 12px; border:0; background:none;
+          color:#fff; opacity:.4; font-size:20px; cursor:pointer; transition:opacity .4s; }
+  #more:hover, #more:focus-visible { opacity:1; }
+  body.idle.listening { cursor:none; }
+  body.idle.listening #more { opacity:0; }
+
+  dialog { width:min(26rem,calc(100vw - 32px)); padding:24px; border:1px solid #333;
+           border-radius:4px; background:#111; color:#eee; }
+  dialog::backdrop { background:rgb(0 0 0 / .6); }
+  dialog label { display:block; margin-bottom:18px; }
+  dialog input, dialog select { display:block; width:100%; margin-top:6px; padding:9px 10px;
+    font:inherit; color:#fff; background:#000; border:1px solid #444; border-radius:3px; }
+  dialog p { margin:0 0 18px; font-size:13px; color:#aaa; }
+  dialog button { font:inherit; padding:8px 18px; color:#000; background:#fff; border:0;
+                  border-radius:3px; cursor:pointer; }
+  @media (prefers-reduced-motion:reduce) {
+    #stage img, #button { transition:none; } body.loading #button { animation:none; }
+  }
+</style>
+</head>
+<body>
+<div id="stage" aria-hidden="true"></div>
+<button id="button" type="button" aria-label="Start listening" aria-pressed="false"></button>
+<p id="note" role="status"></p>
+<a id="credit" target="_blank" rel="noopener"></a>
+<button id="more" type="button" aria-label="Settings">···</button>
+
+<dialog id="settings">
+  <form method="dialog">
+    <label>I speak
+      <select id="language">
+        <option value="french">French</option><option value="english">English</option>
+        <option value="spanish">Spanish</option><option value="italian">Italian</option>
+        <option value="german">German</option><option value="arabic">Arabic</option>
+      </select></label>
+    <label>Claude API key (optional)
+      <input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-…"></label>
+    <label>Claude model
+      <select id="model">
+        <option value="claude-opus-5-6">Opus 5.6</option>
+        <option value="claude-haiku-5-5">Haiku 5.5 (lighter, cheaper)</option>
+      </select></label>
+    <p>Your voice is turned into text in this browser and never leaves it. With a key, that text
+      goes to Claude, which picks a picture for what you mean. Without one, the page just searches
+      for your words. The search goes to Wikimedia Commons. The key is forgotten when you close this tab.</p>
+    <button>Done</button>
+  </form>
+</dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>
