@@ -22,7 +22,7 @@
   html,body { margin:0; height:100%; background:#000; color:#fff; overflow:hidden;
               font:15px/1.5 'Instrument Sans',system-ui,sans-serif; }
   #stage, #stage img { position:fixed; inset:0; width:100%; height:100%; }
-  #stage img { object-fit:cover; opacity:0; transition:opacity 1.8s ease; }
+  #stage img { object-fit:cover; opacity:0; transition:opacity .7s ease; }
   #stage img.on { opacity:1; }
 
   #button { position:fixed; left:50%; top:50%; width:132px; height:132px; padding:0;
@@ -39,10 +39,17 @@
 
   #note { position:fixed; left:0; right:0; top:calc(50% + 100px); margin:0 auto; padding:0 24px;
           max-width:34rem; text-align:center; color:#bbb; text-shadow:0 0 6px #000; }
-  #credit { position:fixed; left:16px; bottom:12px; max-width:60vw; font-size:12px;
+  /* Le tableau d'affichage : une seule ligne, le texte neuf entre par la droite. */
+  #ticker { position:fixed; left:0; right:0; bottom:0; height:34px; padding:0 14px; overflow:hidden;
+            display:flex; justify-content:flex-end; align-items:center; white-space:pre;
+            font:16px/1 'Courier New',Courier,monospace; color:#fff; background:rgb(0 0 0 / .6); }
+  #ticker:empty { visibility:hidden; }
+  #timing { position:fixed; left:14px; top:12px; margin:0; font:13px 'Courier New',Courier,monospace;
+            text-shadow:0 0 4px #000,0 0 2px #000; }
+  #credit { position:fixed; left:14px; bottom:42px; max-width:60vw; font-size:12px;
             color:#fff; opacity:.65; text-decoration:none; text-shadow:0 0 4px #000,0 0 2px #000; }
   #credit:hover { opacity:1; }
-  #more { position:fixed; right:8px; bottom:4px; padding:8px 12px; border:0; background:none;
+  #more { position:fixed; right:4px; bottom:36px; padding:8px 12px; border:0; background:none;
           color:#fff; opacity:.4; font-size:20px; cursor:pointer; transition:opacity .4s; }
   #more:hover, #more:focus-visible { opacity:1; }
   body.idle.listening { cursor:none; }
@@ -66,6 +73,8 @@
 <div id="stage" aria-hidden="true"></div>
 <button id="button" type="button" aria-label="Start listening" aria-pressed="false"></button>
 <p id="note" role="status"></p>
+<p id="timing"></p>
+<div id="ticker"></div>
 <a id="credit" target="_blank" rel="noopener"></a>
 <button id="more" type="button" aria-label="Settings">···</button>
 
@@ -81,8 +90,8 @@
       <input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-…"></label>
     <label>Claude model
       <select id="model">
-        <option value="claude-opus-5-6">Opus 5.6</option>
-        <option value="claude-haiku-5-5">Haiku 5.5 (lighter, cheaper)</option>
+        <option value="claude-haiku-5-5">Haiku 5.5 (faster, cheaper)</option>
+        <option value="claude-opus-5-6">Opus 5.6 (finer, slower)</option>
       </select></label>
     <p>Your voice is turned into text in this browser and never leaves it. With a key, that text
       goes to Claude, which picks a picture for what you mean. Without one, the page just searches
